@@ -117,6 +117,11 @@ JWT_SECRET=your-secret-key-here
 
 ## 📚 API Documentation
 
+### Postman Collection
+📁 **Import the Postman collection**: [`docs/postman_collection.json`](./docs/postman_collection.json)
+
+This collection includes all API endpoints with pre-configured requests, authentication headers, and example responses. Set the `base_url` variable to `http://localhost:5000` and the `auth_token` variable after logging in.
+
 ### Authentication Endpoints
 
 #### Register User
