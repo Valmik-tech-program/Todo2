@@ -6,6 +6,7 @@ import { PencilIcon, TrashIcon, PlusIcon } from "@heroicons/react/24/outline";
 export default function Todo() {
   const [todos, setTodos] = useState([]);
   const [text, setText] = useState("");
+  const [user, setUser] = useState(null);
   const navigate = useNavigate();
 
   const fetchTodos = async () => {
@@ -34,10 +35,20 @@ export default function Todo() {
 
   const logout = () => {
     localStorage.removeItem("token");
+    localStorage.removeItem("user");
     navigate("/login");
   };
 
   useEffect(() => {
+    const token = localStorage.getItem("token");
+    const userData = localStorage.getItem("user");
+    if (!token) {
+      navigate("/login");
+      return;
+    }
+    if (userData) {
+      setUser(JSON.parse(userData));
+    }
     fetchTodos();
   }, []);
 
@@ -83,7 +94,12 @@ export default function Todo() {
               key={todo._id}
               className="flex justify-between items-center bg-[#0E1A33] px-3 sm:px-4 py-3 rounded"
             >
-              <span className="flex-1 pr-2 text-sm sm:text-base">{todo.text}</span>
+              <span className="flex-1 pr-2 text-sm sm:text-base">
+                {todo.text}
+                {user?.role === 'admin' && todo.userId && (
+                  <span className="text-gray-400 ml-2">({todo.userId.name})</span>
+                )}
+              </span>
 
               <div className="flex gap-2 sm:gap-3 flex-shrink-0">
                 <button
