@@ -13,16 +13,35 @@ router.post("/", auth, async (req, res) => {
 });
 
 router.get("/", auth, async (req, res) => {
-  const todos = await Todo.find({ userId: req.userId });
+  let todos;
+  if (req.userRole === 'admin') {
+    todos = await Todo.find().populate('userId', 'name');
+  } else {
+    todos = await Todo.find({ userId: req.userId });
+  }
   res.json(todos);
 });
 
 router.put("/:id", auth, async (req, res) => {
+  const todo = await Todo.findById(req.params.id);
+  if (!todo) return res.status(404).json("Todo not found");
+
+  if (req.userRole !== 'admin' && todo.userId.toString() !== req.userId) {
+    return res.status(403).json("Forbidden");
+  }
+
   await Todo.findByIdAndUpdate(req.params.id, { text: req.body.text });
   res.json("Updated");
 });
 
 router.delete("/:id", auth, async (req, res) => {
+  const todo = await Todo.findById(req.params.id);
+  if (!todo) return res.status(404).json("Todo not found");
+
+  if (req.userRole !== 'admin' && todo.userId.toString() !== req.userId) {
+    return res.status(403).json("Forbidden");
+  }
+
   await Todo.findByIdAndDelete(req.params.id);
   res.json("Deleted");
 });

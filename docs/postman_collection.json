@@ -49,7 +49,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\"\n}"
+                  "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"valmik@gmail.com\",\n  \"password\": \"12345678\"\n}"
                 },
                 "url": {
                   "raw": "{{base_url}}/api/auth/register",
@@ -73,7 +73,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"message\": \"User registered successfully\",\n  \"user\": {\n    \"id\": \"user_id\",\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\"\n  }\n}"
+              "body": "{\n  \"message\": \"User registered successfully\",\n  \"user\": {\n    \"id\": \"user_id\",\n    \"name\": \"John Doe\",\n    \"email\": \"valmik@gmail.com\"\n  }\n}"
             }
           ]
         },
@@ -89,7 +89,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\"\n}"
+              "raw": "{\n  \"email\": \"akash@example.com\",\n  \"password\": \"12345678\"\n}"
             },
             "url": {
               "raw": "{{base_url}}/api/auth/login",
@@ -141,7 +141,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"token\": \"jwt_token_here\",\n  \"user\": {\n    \"id\": \"user_id\",\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\"\n  }\n}"
+              "body": "{\n  \"token\": \"jwt_token_here\",\n  \"user\": {\n    \"id\": \"user_id\",\n    \"name\": \"John Doe\",\n    \"email\": \"valmik@gmail.com\"\n  }\n}"
             }
           ]
         }

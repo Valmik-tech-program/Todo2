@@ -53,6 +53,12 @@ This Todo application allows users to create, manage, and organize their tasks e
 - Delete todos with confirmation
 - Real-time updates without page refresh
 
+### Admin Features
+- **First User Admin**: The first user to register automatically becomes an admin
+- **Admin Privileges**: Admins can view all todos from all users with creator names displayed
+- **Delete Any Todo**: Admins have the ability to delete any user's todo tasks
+- **Full Todo Management**: Admins can edit and manage todos across the entire application
+
 ### User Experience
 - Responsive design for mobile, tablet, and desktop
 - Dark theme with purple accent colors
@@ -130,9 +136,9 @@ POST /api/auth/register
 Content-Type: application/json
 
 {
-  "name": "John Doe",
-  "email": "john@example.com",
-  "password": "password123"
+  "name": "akash",
+  "email": "akash@example.com",
+  "password": "12345678"
 }
 ```
 
@@ -142,8 +148,8 @@ POST /api/auth/login
 Content-Type: application/json
 
 {
-  "email": "john@example.com",
-  "password": "password123"
+  "email": "akash@gmail.com",
+  "password": "12345678"
 }
 ```
 
